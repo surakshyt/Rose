@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  e  overflow: hidden;
+}
+.card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+    position: relative;
+}
+h1 {
+    margin-top: 0;
+    color: #c9184a;
+    font-size: 24px;
+}
+p {
+    color: #444;
+    margin-bottom: 18px;
+}
+button {
+    border: none;
+    padding: 10px 22px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 6px;
+}
+.rose {
+    background: #c9184a;
+    color: white;
+}
+.deny {
+    background: #dee2e6;
+    color: #333;
+    position: absolute;
+}
+.emoji {
+    position: fixed;
+    bottom: -20px;
+    animation: float 4s linear infinite;
+    font-size: 22px;
+}
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Happy Rose Day 🌹</h1>
+    <p>I bought a rose for you…<br>but first, answer honestly 😌</p>
+    <button class="rose" onclick="yes()">Accept Rose 🌹</button>
+    <button class="deny" id="noBtn" onmouseover="run()">Reject Rose ❌</button>
+</div>
+
+<script>
+function run() {
+    const b = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - b.offsetWidth);
+    const y = Math.random() * (window.innerHeight - b.offsetHeight);
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+}
+
+function yes() {
+    document.body.innerHTML = `
+        <h1 style="color:white;text-align:center;">
+        🌹 Rose Accepted 🌹<br><br>
+        Congratulations 🎉<br>
+        You are officially cute today 😄<br><br>
+        (Valid for 24 hours only ⏰)
+        </h1>
+    `;
+    setInterval(spawn, 250);
+}
+
+function spawn() {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = Math.random() > 0.5 ? "🌹" : "😂";
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.fontSize = (Math.random()*20 + 16) + "px";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 4000);
+}
+</script>
+
+</body>
+</html>
